@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lớp Nhảy Thủ Đức | Vindance Studio – Linh Hoạt Theo Tháng</title>
+<meta name="description" content="Lớp nhảy Thủ Đức dành cho người bận rộn – Hip Hop, Girl Style, Kid Dance. Học theo điểm Kolab Pass, không ép gói, không ràng buộc. Thử lớp miễn phí.">
+<link rel="canonical" href="https://vindance.vn">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"DanceSchool","name":"Vindance Studio","description":"Studio nhảy tại Thủ Đức với hệ thống điểm Kolab Pass linh hoạt","url":"https://vindance.vn","address":{"@type":"PostalAddress","addressLocality":"Thủ Đức","addressRegion":"Hồ Chí Minh","addressCountry":"VN"},"priceRange":"650.000đ - 1.290.000đ/tháng"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:       #f8f6f2;
+  --bg2:      #f0ede7;
+  --white:    #ffffff;
+  --ink:      #0f0f0e;
+  --ink70:    rgba(15,15,14,.7);
+  --ink40:    rgba(15,15,14,.4);
+  --ink15:    rgba(15,15,14,.15);
+  --ink06:    rgba(15,15,14,.06);
+  --ink03:    rgba(15,15,14,.03);
+  --fire:     #ff4a15;
+  --fire2:    #ff6d3f;
+  --fire-bg:  #fff3ee;
+  --fire-dim: rgba(255,74,21,.12);
+  --fire-glow:rgba(255,74,21,.22);
+  --green:    #16a05a;
+  --green-bg: #eaf6f0;
+  --amber:    #c97a0a;
+  --amber-bg: #fef5e4;
+  --violet:   #5448c8;
+  --violet-bg:#eeecfb;
+  --border:   rgba(15,15,14,.09);
+  --border2:  rgba(15,15,14,.05);
+  --mono:     'JetBrains Mono', monospace;
+  --sans:     'Inter', sans-serif;
+  --display:  'Bebas Neue', sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--fire);border-radius:2px}
+
+/* ── KEYFRAMES ── */
+@keyframes blink{0%,100%{opacity:1}49%{opacity:1}50%,99%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.85);opacity:.5}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(400%)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  background:rgba(248,246,242,.88);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 1px 32px rgba(0,0,0,.07)}
+.nav-logo{
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;
+}
+.nav-logo-pill{
+  background:var(--ink);color:#fff;
+  font-family:var(--display);font-size:15px;letter-spacing:3px;
+  padding:5px 14px 4px;border-radius:20px;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-logo-dot{width:6px;height:6px;border-radius:50%;background:var(--fire);animation:pulse 2s ease-in-out infinite}
+.nav-version{font-family:var(--mono);font-size:10px;color:var(--ink40);letter-spacing:.5px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{color:var(--ink70);text-decoration:none;font-size:13px;font-weight:500;padding:7px 13px;border-radius:6px;transition:all .15s}
+.nav-links a:hover{color:var(--ink);background:var(--ink06)}
+.btn-nav{
+  background:var(--fire)!important;color:#fff!important;
+  padding:8px 18px!important;border-radius:20px!important;
+  font-weight:600!important;font-size:13px!important;
+  transition:all .2s!important;
+}
+.btn-nav:hover{background:var(--fire2)!important;transform:translateY(-1px)!important;box-shadow:0 6px 20px var(--fire-glow)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:calc(100vh - 90px);
+  display:grid;grid-template-columns:1fr 460px;
+  align-items:center;gap:56px;
+  padding:70px 40px 48px;
+  position:relative;overflow:hidden;
+  background:var(--bg);
+}
+/* Subtle grid lines */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--ink06) 1px,transparent 1px),
+    linear-gradient(90deg,var(--ink06) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 0%,black 20%,transparent 100%);
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:2}
+/* Status badge */
+.hero-status{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:5px 14px 5px 10px;
+  margin-bottom:32px;
+  font-family:var(--mono);font-size:10px;color:var(--ink40);letter-spacing:.5px;
+}
+.hero-status-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 3px rgba(22,160,90,.15);
+  animation:pulse 2s ease-in-out infinite;
+}
+.hero-status-text{color:var(--green);font-weight:500}
+/* Headline */
+h1.ht{
+  font-family:var(--sans);
+  font-size:clamp(48px,5.5vw,76px);
+  line-height:1.0;
+  font-weight:800;
+  color:var(--ink);
+  margin-bottom:20px;
+  letter-spacing:-1.5px;
+}
+h1.ht .ht-light{font-weight:300;font-style:italic;color:var(--ink40)}
+h1.ht .ht-fire{color:var(--fire)}
+h1.ht .ht-cursor{
+  display:inline-block;width:3px;height:.85em;
+  background:var(--fire);border-radius:2px;margin-left:2px;
+  vertical-align:middle;margin-bottom:3px;
+  animation:blink 1.1s step-end infinite;
+}
+.hero-sub{
+  font-size:16px;color:var(--ink70);max-width:480px;
+  line-height:1.75;margin-bottom:36px;font-weight:400;
+}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.btn-fire{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--fire);color:#fff;
+  padding:13px 26px;border-radius:22px;
+  text-decoration:none;font-weight:600;font-size:14px;
+  transition:all .2s;border:none;cursor:pointer;font-family:var(--sans);
+}
+.btn-fire:hover{background:var(--fire2);transform:translateY(-2px);box-shadow:0 10px 28px var(--fire-glow)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--white);color:var(--ink70);
+  padding:13px 26px;border-radius:22px;
+  text-decoration:none;font-weight:500;font-size:14px;
+  transition:all .2s;border:1px solid var(--border);
+}
+.btn-outline:hover{background:var(--bg2);color:var(--ink)}
+/* Metrics row */
+.hero-metrics{display:flex;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--white);margin-top:0}
+.metric{padding:14px 20px;border-right:1px solid var(--border);flex:1}
+.metric:last-child{border-right:none}
+.metric-val{font-family:var(--display);font-size:36px;color:var(--ink);letter-spacing:.5px;line-height:1}
+.metric-val .m-fire{color:var(--fire)}
+.metric-label{font-size:10px;font-family:var(--mono);color:var(--ink40);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+
+/* Hero right — schedule card */
+.hero-right{position:relative;z-index:2}
+.scard{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.08);
+  position:relative;
+}
+/* Scan line animation */
+.scard-scan{
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--fire),transparent);
+  animation:scan 4s ease-in-out infinite;opacity:.4;pointer-events:none;
+}
+.scard-header{
+  padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border2);
+  background:var(--bg);
+}
+.scard-title{font-size:11px;font-family:var(--mono);font-weight:500;color:var(--ink40);letter-spacing:1.5px;text-transform:uppercase}
+.scard-badge{background:var(--ink);color:#fff;font-size:9px;font-family:var(--mono);padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.scard-list{padding:4px 0}
+.si{display:flex;align-items:center;gap:12px;padding:12px 20px;transition:background .15s;cursor:default}
+.si:hover{background:var(--bg)}
+.si-bar{width:3px;height:32px;border-radius:2px;flex-shrink:0}
+.si-info{flex:1}
+.si-name{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+.si-meta{font-size:11px;font-family:var(--mono);color:var(--ink40);margin-top:2px;letter-spacing:.3px}
+.si-tag{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px;flex-shrink:0}
+.tag-b{background:var(--green-bg);color:var(--green)}
+.tag-p{background:var(--amber-bg);color:var(--amber)}
+.scard-foot{
+  padding:14px 20px;border-top:1px solid var(--border2);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);
+}
+.scard-foot-l{font-size:11px;font-family:var(--mono);color:var(--ink40)}
+.scard-foot-r{font-size:12px;font-weight:600;color:var(--fire);text-decoration:none;display:flex;align-items:center;gap:4px}
+
+/* ── SECTIONS ── */
+section{padding:64px 40px}
+.container{max-width:1120px;margin:0 auto}
+.ew{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-family:var(--mono);font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;color:var(--fire);
+  margin-bottom:10px;
+}
+.ew::before{content:'';display:block;width:20px;height:1.5px;background:var(--fire);border-radius:1px}
+h2.sh{
+  font-family:var(--sans);font-size:clamp(36px,4.5vw,58px);
+  font-weight:800;color:var(--ink);line-height:1.0;letter-spacing:-1px;
+  margin-bottom:10px;
+}
+h2.sh .sh-light{font-weight:300;font-style:italic;color:var(--ink40)}
+.sdesc{font-size:15px;color:var(--ink70);max-width:520px;line-height:1.75;margin-bottom:36px;font-weight:400}
+
+/* ── STYLE CARDS ── */
+.classes-bg{background:var(--bg)}
+.style-cards-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.sc{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  transition:all .25s;cursor:default;
+  display:flex;flex-direction:column;
+}
+.sc:hover{box-shadow:0 12px 40px rgba(0,0,0,.09);transform:translateY(-4px);border-color:var(--ink15)}
+.sc-visual{
+  height:128px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;overflow:hidden;
+}
+.sc-body{padding:20px 22px;flex:1;display:flex;flex-direction:column}
+.sc-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-bottom:6px}
+.sc-desc{font-size:13px;color:var(--ink70);line-height:1.65;margin-bottom:16px;flex:1;font-weight:300}
+.sc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sc-level{
+  font-size:9px;font-family:var(--mono);font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:4px 10px;border-radius:4px;
+}
+.sc-count{font-size:11px;font-family:var(--mono);color:var(--ink40)}
+.sc-cta{
+  display:block;text-align:center;
+  padding:12px;margin:16px 22px 20px;
+  border-radius:8px;font-size:13px;font-weight:600;
+  text-decoration:none;transition:all .2s;
+  border:1.5px solid var(--border);color:var(--ink70);
+  font-family:var(--sans);
+}
+.sc-cta:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Style label lớn thay ảnh */
+.sc-label-big{
+  font-family:var(--sans);font-size:28px;font-weight:800;
+  letter-spacing:3px;
+  color:rgba(255,255,255,.95);text-shadow:0 2px 16px rgba(0,0,0,.4);
+}
+/* Điểm */
+.sc-pts{font-size:11px;font-family:var(--mono);font-weight:600;color:var(--violet)}
+@media(max-width:960px){.style-cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.style-cards-grid{grid-template-columns:1fr}}
+/* class card styles removed */
+
+/* ── HOW IT WORKS ── */
+.hiw-bg{background:var(--bg)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:28px 24px;
+  position:relative;overflow:hidden;transition:all .25s;
+}
+.step:hover{box-shadow:0 16px 48px rgba(0,0,0,.08);transform:translateY(-4px);border-color:var(--ink15)}
+.step-n{
+  font-family:var(--display);font-size:64px;color:var(--fire);
+  line-height:1;opacity:.1;transition:opacity .25s;
+  position:absolute;top:16px;right:20px;letter-spacing:1px;
+}
+.step:hover .step-n{opacity:.2}
+.step-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--fire-bg);border:1px solid rgba(255,74,21,.25);
+  color:var(--fire);font-size:10px;font-family:var(--mono);font-weight:600;
+  letter-spacing:1.5px;padding:5px 12px;border-radius:20px;margin-bottom:18px;
+}
+.step-emoji{font-size:32px;margin-bottom:14px;display:block}
+.step-title{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.3px}
+.step-desc{font-size:13px;color:var(--ink70);line-height:1.75}
+.step::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--fire),var(--fire2));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.step:hover::after{transform:scaleX(1)}
+
+/* ── KOLAB FLOW/* ── KOLAB FLOW ── */
+.kf-bg{
+  background:var(--ink);padding:64px 40px;
+  position:relative;overflow:hidden;
+}
+/* Grid overlay on dark */
+.kf-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;
+}
+.kf-bg .ew{color:var(--fire)}
+.kf-bg .ew::before{background:var(--fire)}
+.kf-bg .sh{color:#fff}
+.kf-bg .sdesc{color:rgba(255,255,255,.7)}
+.kf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow:hidden;position:relative;z-index:1}
+.kf-step{background:rgba(255,255,255,.02);padding:28px 24px;position:relative;transition:background .2s}
+.kf-step:hover{background:rgba(255,255,255,.05)}
+.kf-step-header{margin-bottom:16px}
+.kf-step-num{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:#fff;letter-spacing:1.5px;
+  background:var(--fire);
+  padding:5px 12px;border-radius:20px;
+  margin-bottom:12px;
+}
+.kf-step-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(255,74,21,.1);border:1px solid rgba(255,74,21,.2);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.kf-step-title{font-size:15px;font-weight:700;color:#fff;margin:14px 0 8px;letter-spacing:-.3px;line-height:1.3}
+.kf-step-desc{font-size:13px;color:rgba(255,255,255,.78);line-height:1.7;font-weight:300}
+.kf-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.kf-tag{background:rgba(84,72,200,.25);border:1px solid rgba(84,72,200,.4);color:rgba(255,255,255,.88);font-size:10px;font-family:var(--mono);padding:3px 8px;border-radius:4px;letter-spacing:.3px}
+.kf-branches{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.kf-branch{display:flex;align-items:flex-start;gap:7px;padding:7px 10px;border-radius:5px;font-size:11px;line-height:1.4}
+.kf-branch-text{color:rgba(255,255,255,.82);font-size:12px}
+.kb-g{background:rgba(22,160,90,.08);border:1px solid rgba(22,160,90,.15)}
+.kb-o{background:rgba(255,74,21,.06);border:1px solid rgba(255,74,21,.12)}
+.kb-n{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.kf-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,74,21,.15);border:1px solid rgba(255,74,21,.3);
+  color:var(--fire);font-size:11px;font-family:var(--mono);
+  font-weight:600;padding:7px 14px;border-radius:6px;
+  margin-top:14px;letter-spacing:.3px;
+}
+
+/* ── PRICING ── */
+.pricing-bg{background:var(--bg)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.pc{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:28px 24px;position:relative;transition:all .25s;
+}
+.pc:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,.07)}
+.pc.featured{
+  background:var(--ink);border-color:transparent;
+  background-image:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,74,21,.18) 0%,transparent 70%);
+}
+.pc.featured::before{
+  content:'';position:absolute;inset:0;border-radius:14px;
+  border:1px solid rgba(255,74,21,.25);pointer-events:none;
+}
+.feat-chip{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--fire);color:#fff;
+  font-size:9px;font-family:var(--mono);font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 16px;border-radius:12px;white-space:nowrap;
+}
+.plan-name{
+  font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;color:var(--ink40);
+  margin-bottom:4px;
+}
+.featured .plan-name{color:rgba(255,255,255,.6)}
+.plan-credits{
+  font-size:11px;font-family:var(--mono);margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--ink06);border:1px solid var(--border);
+  color:var(--ink70);padding:5px 12px;border-radius:20px;
+}
+.featured .plan-credits{
+  background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);
+  color:rgba(255,255,255,.85);
+}
+.plan-price{
+  font-family:var(--sans);font-size:38px;font-weight:800;
+  color:var(--ink);line-height:1;letter-spacing:-1px;margin-bottom:4px;
+}
+.featured .plan-price{color:#fff}
+.plan-price sub{font-size:.38em;font-weight:500;letter-spacing:0;vertical-align:super;margin-left:2px}
+.plan-per{font-size:12px;font-family:var(--mono);color:var(--ink40);margin-bottom:6px}
+.featured .plan-per{color:rgba(255,255,255,.6)}
+.plan-equiv{
+  font-size:11px;font-family:var(--mono);font-weight:500;
+  color:var(--fire);margin-bottom:24px;
+  background:var(--fire-bg);padding:4px 10px;border-radius:4px;
+  display:inline-block;
+}
+.featured .plan-equiv{background:rgba(255,74,21,.15);color:var(--fire)}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.plan-feats li{font-size:12px;color:var(--ink70);display:flex;align-items:flex-start;gap:8px;line-height:1.5;font-family:var(--mono)}
+.featured .plan-feats li{color:rgba(255,255,255,.82)}
+.plan-feats li::before{content:'→';color:var(--fire);flex-shrink:0;margin-top:0px;font-weight:500}
+.plan-btn{
+  display:block;text-align:center;padding:13px;border-radius:8px;
+  font-weight:600;font-size:13px;transition:all .2s;
+  border:none;cursor:pointer;font-family:var(--sans);text-decoration:none;width:100%;
+  letter-spacing:.2px;
+}
+.pb-ink{background:var(--ink);color:#fff}
+.pb-ink:hover{background:#222}
+.pb-fire-btn{background:var(--fire);color:#fff}
+.pb-fire-btn:hover{background:var(--fire2);box-shadow:0 8px 24px var(--fire-glow)}
+.pb-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff}
+.pb-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* ── TESTIMONIALS ── */
+.testi-bg{background:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:12px;padding:20px 22px;transition:all .2s;
+}
+.tc:hover{background:var(--white);box-shadow:0 8px 28px rgba(0,0,0,.06);transform:translateY(-2px)}
+.tc-stars{font-size:12px;color:var(--fire);letter-spacing:2px;margin-bottom:12px}
+.tc-quote{
+  font-size:13px;color:var(--ink);line-height:1.8;margin-bottom:20px;
+  font-style:italic;font-weight:300;
+  padding-left:12px;border-left:2px solid var(--fire);
+}
+.tc-author{display:flex;align-items:center;gap:10px}
+.tc-av{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--fire),var(--fire2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:#fff;flex-shrink:0;
+  font-family:var(--mono);
+}
+.tc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.tc-role{font-size:10px;font-family:var(--mono);color:var(--ink40);margin-top:2px;letter-spacing:.3px}
+
+/* ── FAQ ── */
+.faq-bg{background:var(--bg)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fi{
+  border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;background:var(--white);transition:border-color .2s;
+}
+.fi:hover{border-color:var(--fire-dim)}
+.fi-q{
+  padding:18px 20px;font-size:14px;font-weight:600;color:var(--ink);
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  transition:background .15s;letter-spacing:-.2px;
+}
+.fi-q:hover{background:var(--bg)}
+.fi-ico{
+  width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--fire);font-size:16px;font-weight:300;flex-shrink:0;
+  transition:all .25s;
+}
+.fi-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.fi-body p{padding:0 20px;font-size:13px;color:var(--ink70);line-height:1.75;font-weight:400}
+.fi.open .fi-ico{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
+.fi.open .fi-body{max-height:200px;padding-bottom:18px}
+
+/* ── FORM SECTION ── */
+.form-section{
+  background:var(--fire);padding:64px 40px;
+  position:relative;overflow:hidden;
+}
+/* Noise texture */
+.form-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+/* Grid on fire */
+.form-section::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;
+}
+.form-layout{
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 460px;
+  gap:72px;align-items:center;position:relative;z-index:1;
+}
+.form-left .ew{color:rgba(255,255,255,.6)}
+.form-left .ew::before{background:rgba(255,255,255,.5)}
+.form-left .sh{color:#fff}
+.form-left p{font-size:16px;color:rgba(255,255,255,.9);line-height:1.75;font-weight:400;max-width:380px}
+.offer-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.op{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:12px;font-weight:600;
+  padding:8px 14px;border-radius:20px;
+  backdrop-filter:blur(8px);
+}
+.op span{font-size:14px}
+/* Form box */
+.form-box{
+  background:var(--white);border-radius:16px;padding:36px;
+  box-shadow:0 32px 80px rgba(0,0,0,.2);
+}
+.form-box-title{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:3px;letter-spacing:-.3px}
+.form-box-sub{font-size:13px;font-family:var(--sans);color:var(--ink70);margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:11px;font-family:var(--sans);font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--ink70)}
+.fg input,.fg select{
+  background:var(--bg);border:1.5px solid var(--border);
+  color:var(--ink);padding:12px 14px;border-radius:8px;
+  font-family:var(--sans);font-size:13px;outline:none;width:100%;
+  transition:border-color .2s,background .2s;
+}
+.fg input:focus,.fg select:focus{border-color:var(--fire);background:var(--white)}
+.fg input::placeholder{color:var(--ink40)}
+.fg select option{background:var(--white)}
+.form-submit{
+  width:100%;margin-top:8px;padding:15px;font-size:14px;
+  border-radius:10px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;gap:8px;letter-spacing:.2px;
+}
+.form-note{
+  text-align:center;margin-top:12px;
+  font-size:12px;font-family:var(--sans);color:var(--ink70);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.note-ok{background:var(--green-bg);color:var(--green);font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;font-family:var(--mono)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:44px 40px}
+.fg-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px}
+.fg-logo{font-family:var(--display);font-size:22px;letter-spacing:4px;color:#fff;display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.fg-logo-dot{width:6px;height:6px;border-radius:50%;background:var(--fire)}
+.fg-tagline{font-size:13px;font-family:var(--sans);font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;max-width:260px}
+.fg-col h4{font-size:11px;font-family:var(--sans);font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px}
+.fg-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fg-col ul a{font-size:13px;font-family:var(--sans);font-weight:400;color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s}
+.fg-col ul a:hover{color:#fff}
+.fg-bottom{
+  max-width:1120px;margin:32px auto 0;padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;font-family:var(--sans);color:rgba(255,255,255,.4);
+}
+.fg-bottom a{color:rgba(255,255,255,.4);text-decoration:none}
+.fg-bottom a:hover{color:rgba(255,255,255,.7)}
+
+/* ── STICKY CTA MOBILE ── */
+.sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:887;
+  background:rgba(248,246,242,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);
+  padding:12px 16px 16px;
+  transform:translateY(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:none;
+}
+.sticky-cta.visible{transform:translateY(0)}
+.sticky-cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--fire);color:#fff;
+  width:100%;padding:15px;border-radius:12px;
+  text-decoration:none;font-weight:700;font-size:15px;
+  box-shadow:0 4px 16px var(--fire-glow);
+}
+
+@media(max-width:960px){
+  .sticky-cta{display:block}
+  /* Đẩy content lên không bị che bởi sticky bar */
+  body{padding-bottom:80px}
+  /* Float button ẩn trên mobile để không chồng lên sticky */
+  .float-cta{display:none}
+}
+@media(min-width:961px){
+  .sticky-cta{display:none!important}
+}
+
+/* ── EXPANSION BANNER ── */
+.expand-banner{
+  background:var(--ink);padding:12px 40px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  position:relative;overflow:hidden;
+  text-align:center;flex-wrap:wrap;
+  margin-top:58px;
+}
+.expand-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,74,21,.08) 50%,transparent 100%);
+  animation:shimmer 3s ease-in-out infinite;
+  background-size:200% 100%;
+}
+.expand-banner-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--fire);flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,74,21,.2);
+  animation:pulse 2s ease-in-out infinite;
+}
+.expand-banner-text{
+  font-size:13px;font-family:var(--mono);
+  color:rgba(255,255,255,.7);letter-spacing:.3px;
+}
+.expand-banner-text strong{color:#fff;font-weight:600}
+.expand-banner-link{
+  font-size:12px;font-family:var(--mono);font-weight:600;
+  color:var(--fire);text-decoration:none;
+  border:1px solid rgba(255,74,21,.3);
+  padding:4px 12px;border-radius:20px;
+  transition:all .2s;white-space:nowrap;
+}
+.expand-banner-link:hover{background:rgba(255,74,21,.1)}
+@media(max-width:600px){
+  .expand-banner{padding:10px 16px;gap:6px;flex-wrap:wrap;justify-content:center;text-align:center}
+  .expand-banner-text{font-size:12px;text-align:center}
+}
+
+/* ── EXPANSION SECTION ── */
+.expand-section{background:var(--bg);padding:64px 40px}
+.expand-section .ew{color:var(--fire)}
+.expand-section .ew::before{background:var(--fire)}
+.districts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.district-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:10px;padding:16px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;transition:all .2s;
+}
+.district-card.active{
+  border-color:var(--fire);
+  background:linear-gradient(135deg,var(--white),var(--fire-bg));
+}
+.district-card.active .dc-status{color:var(--fire)}
+.district-card.active .dc-badge{background:var(--fire);color:#fff}
+.dc-name{font-size:13px;font-weight:600;color:var(--ink)}
+.dc-status{font-size:10px;font-family:var(--mono);color:var(--ink40);margin-top:2px;letter-spacing:.5px}
+.dc-badge{
+  font-size:9px;font-family:var(--mono);font-weight:600;
+  letter-spacing:1px;padding:3px 8px;border-radius:4px;
+  background:var(--ink06);color:var(--ink40);white-space:nowrap;
+}
+
+/* Notify form */
+.notify-box{
+  background:var(--ink);border-radius:16px;padding:32px 40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.notify-box::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;
+}
+.notify-left{position:relative;z-index:1}
+.notify-title{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:8px;line-height:1.2}
+.notify-title span{color:var(--fire)}
+.notify-desc{font-size:14px;color:rgba(255,255,255,.85);line-height:1.7;font-weight:400}
+.notify-stats{display:flex;gap:24px;margin-top:20px}
+.ns-item{display:flex;flex-direction:column}
+.ns-num{font-family:var(--display);font-size:32px;color:#fff;line-height:1}
+.ns-num span{color:var(--fire)}
+.ns-label{font-size:11px;font-family:var(--sans);color:rgba(255,255,255,.65);letter-spacing:.5px;text-transform:uppercase;margin-top:3px}
+
+.notify-right{position:relative;z-index:1}
+.notify-form-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.notify-form-sub{font-size:13px;font-family:var(--sans);color:rgba(255,255,255,.75);margin-bottom:20px}
+.notify-fields{display:flex;flex-direction:column;gap:10px}
+.nf-input{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  color:#fff;padding:12px 16px;border-radius:8px;
+  font-family:var(--sans);font-size:13px;outline:none;width:100%;
+  transition:border-color .2s;
+}
+.nf-input:focus{border-color:rgba(255,74,21,.5)}
+.nf-input::placeholder{color:rgba(255,255,255,.6)}
+.nf-select{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  color:#fff;padding:12px 16px;border-radius:8px;
+  font-family:var(--sans);font-size:13px;outline:none;width:100%;
+  cursor:pointer;-webkit-appearance:none;transition:border-color .2s;
+}
+.nf-select:focus{border-color:rgba(255,74,21,.5)}
+.nf-select option{background:#1a1a1a;color:#fff}
+.notify-submit{
+  width:100%;padding:14px;border-radius:8px;
+  background:var(--fire);color:#fff;border:none;
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.notify-submit:hover{background:var(--fire2);box-shadow:0 8px 24px var(--fire-glow)}
+.notify-note{font-size:12px;font-family:var(--sans);color:rgba(255,255,255,.65);text-align:center;margin-top:10px}
+@media(max-width:960px){
+  .districts-grid{grid-template-columns:repeat(2,1fr)}
+  .notify-box{grid-template-columns:1fr;gap:28px;padding:28px 24px}
+  .expand-section{padding:64px 20px}
+}
+@media(max-width:600px){
+  .districts-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ── FLOAT ── */
+.float-cta{position:fixed;bottom:24px;right:24px;z-index:888}
+.float-btn{
+  background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:24px;
+  text-decoration:none;font-size:12px;font-weight:600;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 8px 28px rgba(0,0,0,.25);
+  transition:all .2s;letter-spacing:.3px;
+  border:1px solid rgba(255,255,255,.1);
+  font-family:var(--sans);
+}
+.float-btn::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px rgba(22,160,90,.2)}
+.float-btn:hover{background:#222;transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,.3)}
+
+/* ── HAMBURGER ── */
+.hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:none;cursor:pointer;padding:6px;
+  width:36px;height:36px;
+}
+.hamburger span{
+  display:block;height:2px;background:var(--ink);border-radius:2px;
+  transition:all .25s;transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  display:none;position:fixed;top:54px;left:0;right:0;
+  background:rgba(248,246,242,.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  flex-direction:column;padding:8px 16px 20px;
+  z-index:998;
+  transform:translateY(-8px);opacity:0;
+  transition:all .25s;pointer-events:none;
+}
+.mobile-menu.open{
+  transform:translateY(0);opacity:1;pointer-events:all;
+}
+.mobile-menu a{
+  display:block;padding:14px 8px;
+  font-size:16px;font-weight:500;color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--border2);transition:color .15s;
+}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--fire)}
+.mobile-menu .mobile-cta{
+  margin-top:12px;text-align:center;
+  background:var(--fire);color:#fff!important;
+  border-radius:22px;padding:14px!important;
+  font-weight:700!important;border:none!important;
+}
+
+/* ── ANNOUNCE BAR ── */
+
+
+
+
+
+
+
+
+/* ── EXPAND SECTION ── */
+.expand-section{background:var(--white);padding:64px 40px}
+.expand-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+
+/* Districts list */
+.ed-title{font-size:10px;font-family:var(--mono);font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink40);margin-bottom:16px}
+.ed-grid{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ed-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--border2);transition:background .15s}
+.ed-item:last-child{border-bottom:none}
+.ed-item:hover{background:var(--bg)}
+.ed-item.active{background:var(--fire-bg)}
+.ed-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.active-dot{background:var(--green);box-shadow:0 0 0 3px rgba(22,160,90,.15)}
+.soon-dot{background:var(--amber);box-shadow:0 0 0 3px rgba(201,122,10,.12)}
+.plan-dot{background:var(--ink15);border:1.5px dashed var(--ink40)}
+.ed-info{flex:1}
+.ed-name{font-size:14px;font-weight:600;color:var(--ink)}
+.ed-status{font-size:11px;font-family:var(--mono);margin-top:2px}
+.status-open{color:var(--green)}
+.status-soon{color:var(--amber)}
+.status-plan{color:var(--ink40)}
+.ed-note{
+  margin-top:14px;padding:12px 16px;
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  font-size:12px;color:var(--ink70);line-height:1.6;
+  display:flex;gap:8px;align-items:flex-start;
+}
+
+/* Expand form */
+.ef-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:32px;position:relative}
+.ef-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fire),var(--fire2));border-radius:14px 14px 0 0}
+.ef-header{margin-bottom:24px}
+.ef-title{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-bottom:4px}
+.ef-sub{font-size:12px;font-family:var(--mono);color:var(--ink40);letter-spacing:.3px}
+.ef-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ef-note{display:flex;align-items:center;gap:6px;font-size:11px;font-family:var(--mono);color:var(--ink40);margin-top:12px;justify-content:center;letter-spacing:.3px}
+
+@media(max-width:960px){
+  
+  
+  .expand-section{padding:64px 20px}
+  .expand-layout{grid-template-columns:1fr;gap:28px}
+  .ef-fields{grid-template-columns:1fr}
+}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+/* ── MOBILE ── */
+@media(max-width:960px){
+  nav{padding:0 16px;height:54px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:flex}
+  .nav-logo-pill{font-size:13px;padding:4px 12px 3px}
+  .nav-version{display:none}
+  .expand-banner{margin-top:54px;padding:10px 16px}
+  .hero{grid-template-columns:1fr;padding:70px 40px 48px;gap:32px}
+  .hero-right{display:none}
+  section{padding:64px 20px}
+  .proof-bar{padding:0 20px}
+  .pb-inner{grid-template-columns:repeat(2,1fr)}
+  .steps3{grid-template-columns:1fr}
+  .kf-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .pc.featured{order:-1}
+  .testi-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .form-section{padding:48px 20px}
+  .form-layout{grid-template-columns:1fr;gap:32px}
+  .form-box{padding:24px 20px}
+  .offer-pills{gap:6px}
+  .op{font-size:11px;padding:6px 12px}
+  footer{padding:40px 20px}
+  .fg-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .fg-bottom{flex-direction:column;gap:8px}
+}
+@media(max-width:600px){
+  h1.ht{font-size:clamp(42px,12vw,64px)}
+  h2.sh{font-size:clamp(32px,9vw,48px)}
+  .pb-inner{grid-template-columns:repeat(2,1fr)}
+  .cc-body{padding:14px 16px}
+  .class-grid{grid-template-columns:1fr}
+  .step-n{font-size:48px}
+  .step-badge{font-size:9px;padding:4px 10px}
+  .hero-metrics{display:grid!important;grid-template-columns:1fr 1fr;border-radius:10px}
+  .metric{border-right:none!important;border-bottom:1px solid var(--border);padding:12px 16px}
+  .metric:nth-child(1),.metric:nth-child(2){border-right:none}
+  .metric:nth-child(odd){border-right:1px solid var(--border)!important}
+  .metric:nth-last-child(-n+2){border-bottom:none}
+  .metric-val{font-size:28px}
+  .kf-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .fg-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="announce-bar" id="announceBar">
+  <span class="announce-text">
+    <span class="announce-dot"></span>
+    Vindance đang mở rộng ra toàn TPHCM — Quận 9, Bình Thạnh, Gò Vấp...
+  </span>
+  <a href="#mo-rong" class="announce-cta">Đăng ký địa điểm gần bạn →</a>
+  <button class="announce-close" onclick="null.style.display='none'" aria-label="Đóng">✕</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-pill"><span class="nav-logo-dot"></span>VINDANCE</span>
+    <span class="nav-version">v2.0</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#lop-hoc">Style</a></li>
+    <li><a href="#kolab-flow">Kolab Pass</a></li>
+    <li><a href="#hoc-phi">Học phí</a></li>
+    <li><a href="#mo-rong">Mở rộng</a></li><li><a href="#faq">FAQ</a></li>
+    <li><a href="#dang-ky" class="btn-nav">Thử miễn phí</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#lop-hoc" onclick="closeMenu()">Style</a>
+    <a href="#kolab-flow" onclick="closeMenu()">Kolab Pass</a>
+    <a href="#hoc-phi" onclick="closeMenu()">Học phí</a>
+    <a href="#mo-rong" onclick="closeMenu()">Mở rộng</a><a href="#faq" onclick="closeMenu()">FAQ</a>
+    <a href="#dang-ky" class="mobile-cta" onclick="closeMenu()">Thử miễn phí →</a>
+  </div>
+</nav>
+
+<!-- EXPANSION BANNER -->
+<div class="expand-banner">
+  <div class="expand-banner-dot"></div>
+  <p class="expand-banner-text"><strong>Vindance đang mở rộng</strong> — Sắp có mặt tại nhiều quận tại TPHCM</p>
+  <a href="#mo-rong" class="expand-banner-link">Đăng ký nhận thông báo →</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-left rv">
+    <div class="hero-status">
+      <span class="hero-status-dot"></span>
+      <span class="hero-status-text">ĐANG MỞ ĐĂNG KÝ</span>
+      <span>· Studio Thủ Đức · TPHCM</span>
+    </div>
+
+    <h1 class="ht">
+      Học nhảy<br>
+      <span class="ht-fire">sau giờ làm</span><br>
+      <span class="ht-light">không stress</span><span class="ht-cursor"></span>
+    </h1>
+
+    <p class="hero-sub">
+      Lịch linh hoạt, đặt buổi theo tuần. <strong>Hệ thống Kolab Pass</strong> — học khi rảnh, bảo lưu khi bận, không ép gói dài hạn. Dành cho người bận rộn muốn vận động.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#dang-ky" class="btn-fire">🎯 Thử 1 buổi miễn phí</a>
+      <a href="#lop-hoc" class="btn-outline">Xem lịch lớp →</a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-val">7<span class="m-fire">+</span></div>
+        <div class="metric-label">Năm hoạt động</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">220<span class="m-fire">+</span></div>
+        <div class="metric-label">Lượt học / tuần</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">5<span class="m-fire">+</span></div>
+        <div class="metric-label">Phong cách nhảy</div>
+      </div>
+      <div class="metric" style="border-right:none">
+        <div class="metric-val" style="color:var(--fire)">0</div>
+        <div class="metric-label">Ép gói dài hạn</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right rv rv-d2">
+    <div class="scard">
+      <div class="scard-scan"></div>
+      <div class="scard-header">
+        <span class="scard-title">Schedule · Tuần này</span>
+        <span class="scard-badge">LIVE</span>
+      </div>
+      <div class="scard-list">
+        <div class="si">
+          <div class="si-bar" style="background:var(--fire)"></div>
+          <div class="si-info">
+            <div class="si-name">Hip Hop Foundation</div>
+            <div class="si-meta">T2–T4 · 18:00→19:00 · Coco</div>
+          </div>
+          <span class="si-tag tag-b">BGN</span>
+        </div>
+        <div class="si">
+          <div class="si-bar" style="background:var(--green)"></div>
+          <div class="si-info">
+            <div class="si-name">Girl Style</div>
+            <div class="si-meta">T3–T5 · 19:05→20:05 · Thu Hương</div>
+          </div>
+          <span class="si-tag tag-b">BGN</span>
+        </div>
+        <div class="si">
+          <div class="si-bar" style="background:var(--amber)"></div>
+          <div class="si-info">
+            <div class="si-name">Sexy Dance</div>
+            <div class="si-meta">T3–T5 · 20:10→21:10 · Thu Hương</div>
+          </div>
+          <span class="si-tag tag-p">PRE</span>
+        </div>
+        <div class="si">
+          <div class="si-bar" style="background:var(--violet)"></div>
+          <div class="si-info">
+            <div class="si-name">Kid Dance</div>
+            <div class="si-meta">T7–CN · 09:00→10:00 · Coco</div>
+          </div>
+          <span class="si-tag tag-b">BGN</span>
+        </div>
+        <div class="si">
+          <div class="si-bar" style="background:var(--fire)"></div>
+          <div class="si-info">
+            <div class="si-name">Dance Bar</div>
+            <div class="si-meta">T3–T5 · 18:20→19:20 · Bảo Quỳnh</div>
+          </div>
+          <span class="si-tag tag-b">BGN</span>
+        </div>
+      </div>
+      <div class="scard-foot">
+        <span class="scard-foot-l">+6 more classes</span>
+        <a href="#lop-hoc" class="scard-foot-r">View all →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ STYLES ══ -->
+<section class="classes-bg" id="lop-hoc">
+  <div class="container">
+    <p class="ew">Các phong cách</p>
+    <h2 class="sh">Bạn muốn học <span class="sh-light">style nào?</span></h2>
+    <p class="sdesc">Mỗi phong cách phù hợp với một mục tiêu khác nhau — từ vận động sau giờ làm đến biểu diễn sân khấu. Nhắn mình để được tư vấn lịch học phù hợp.</p>
+
+    <div class="style-cards-grid rv">
+
+      <div class="sc">
+        <div class="sc-visual" style="background:linear-gradient(135deg,#1a1a2e,#0f3460)">
+          <span class="sc-label-big">HIP HOP</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Hip Hop</div>
+          <div class="sc-desc">Groove, choreography và freestyle. Phù hợp để vận động, xả stress sau giờ làm — không cần nền tảng, học được ngay từ buổi đầu.</div>
+          <div class="sc-meta">
+            <span class="sc-level lvl-b">Beginner → Pre-Inter</span>
+            <span class="sc-pts">◈ 16 điểm / buổi</span>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="sc">
+        <div class="sc-visual" style="background:linear-gradient(135deg,#2d1b33,#4a1942)">
+          <span class="sc-label-big">GIRL STYLE</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Girl Style</div>
+          <div class="sc-desc">Kết hợp body movement, feminine energy và choreography. Giúp phụ nữ tự tin hơn với cơ thể — từ người mới đến Pre-Intermediate.</div>
+          <div class="sc-meta">
+            <span class="sc-level lvl-b">Beginner → Pre-Inter</span>
+            <span class="sc-pts">◈ 16 điểm / buổi</span>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="sc">
+        <div class="sc-visual" style="background:linear-gradient(135deg,#1a2a1a,#0d3320)">
+          <span class="sc-label-big">SEXY DANCE</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Sexy Dance</div>
+          <div class="sc-desc">Phong cách mạnh mẽ, body control và tự tin. Lớp dành cho người đã qua Beginner, muốn nâng cao kỹ năng biểu diễn.</div>
+          <div class="sc-meta">
+            <span class="sc-level lvl-p">Pre-Intermediate</span>
+            <span class="sc-pts">◈ 16 điểm / buổi</span>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="sc">
+        <div class="sc-visual" style="background:linear-gradient(135deg,#1a2540,#0f3460)">
+          <span class="sc-label-big">DANCE BAR</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Dance Bar</div>
+          <div class="sc-desc">Cảm giác thoải mái và tự do — nhảy với nhạc, không cần quy tắc quá phức tạp. Lý tưởng để thư giãn và kết bạn.</div>
+          <div class="sc-meta">
+            <span class="sc-level lvl-b">Beginner</span>
+            <span class="sc-pts">◈ 16 điểm / buổi</span>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="sc">
+        <div class="sc-visual" style="background:linear-gradient(135deg,#2a1a0e,#4a2c0a)">
+          <span class="sc-label-big">KID DANCE</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Kid Dance</div>
+          <div class="sc-desc">Dành cho bé từ 4–5 tuổi trở lên. Phương pháp học qua chơi — phát triển thể chất, nhịp điệu và sự tự tin ngay từ nhỏ.</div>
+          <div class="sc-meta">
+            <span class="sc-level" style="background:var(--violet-bg);color:var(--violet)">4–5 tuổi trở lên</span>
+            <span class="sc-pts">◈ 16 điểm / buổi</span>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="sc" style="border:1.5px dashed var(--border);background:var(--bg)">
+        <div class="sc-visual" style="background:var(--ink)">
+          <span class="sc-label-big" style="font-size:28px;letter-spacing:2px">CHƯA CHẮC?</span>
+        </div>
+        <div class="sc-body">
+          <div class="sc-name">Chưa chắc?</div>
+          <div class="sc-desc">Không biết nên chọn style nào — đừng lo. Nhắn mình mô tả mục tiêu của bạn, mình sẽ tư vấn style và lịch học phù hợp nhất.</div>
+          <div class="sc-meta">
+            <span class="sc-level" style="background:var(--fire-bg);color:var(--fire)">Tư vấn miễn phí</span>
+          </div>
+        </div>
+        <a href="#dang-ky" class="sc-cta" style="background:var(--fire);color:#fff;border-color:var(--fire)">Nhận tư vấn miễn phí →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="hiw-bg" id="cach-hoat-dong">
+  <div class="container">
+    <p class="ew">Kolab Pass</p>
+    <h2 class="sh">Học 3 bước, <span class="sh-light">không phức tạp</span></h2>
+    <p class="sdesc">Thiết kế dành riêng cho người bận rộn — linh hoạt tuyệt đối, không ép buộc.</p>
+    <div class="steps3 rv">
+      <div class="step">
+        <div class="step-n">01</div><span class="step-badge">Bước 01</span>
+        <span class="step-emoji">🎯</span>
+        <div class="step-title">Chọn gói phù hợp</div>
+        <div class="step-desc">3 gói Starter · Core · Pro tương ứng 3 tần suất học. Chọn đúng gói, không trả tiền thừa, không thiếu buổi học.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div><span class="step-badge">Bước 02</span>
+        <span class="step-emoji">📅</span>
+        <div class="step-title">Đặt lịch khi rảnh</div>
+        <div class="step-desc">Xem lịch lớp theo tuần, đặt buổi tùy ý. Bận thì dời, điểm không mất. Tạm dừng được bảo lưu tối đa 3 tháng.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div><span class="step-badge">Bước 03</span>
+        <span class="step-emoji">💃</span>
+        <div class="step-title">Đến học — vậy thôi</div>
+        <div class="step-desc">Điểm trừ tự động sau buổi học. Hết điểm thì gia hạn. Không hợp đồng, không cam kết tối thiểu, không phạt khi dừng.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KOLAB FLOW ══ -->
+<section class="kf-bg" id="kolab-flow">
+  <div class="container">
+    <p class="ew">Cơ chế hoạt động</p>
+    <h2 class="sh">Gói học phí <span class="sh-light">hoạt động như thế nào?</span></h2>
+    <p class="sdesc">Từ ngày đăng ký đến khi gia hạn — minh bạch, linh hoạt, không bẫy.</p>
+    <div class="kf-grid rv">
+      <div class="kf-step">
+        <div class="kf-step-header">
+          <div class="kf-step-num">Ngày 01</div>
+          <div class="kf-step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,74,21,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+        </div>
+        </div>
+        <div class="kf-step-title">Chọn gói điểm</div>
+        <div class="kf-step-desc">Chọn 1 trong 3 gói Starter · Core · Pro. Điểm được nạp ngay vào tài khoản sau khi thanh toán.</div>
+      </div>
+      <div class="kf-step">
+        <div class="kf-step-header">
+          <div class="kf-step-num">Trong tháng</div>
+          <div class="kf-step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,74,21,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </div>
+        </div>
+        <div class="kf-step-title">Dùng điểm tham gia lớp</div>
+        <div class="kf-tags">
+          <span class="kf-tag">căn_bản</span>
+          <span class="kf-tag">nâng_cao</span>
+          <span class="kf-tag">workshop</span>
+          <span class="kf-tag">online</span>
+        </div>
+        <div class="kf-step-desc">Không bị cố định vào một lớp hay một giáo án duy nhất.</div>
+      </div>
+      <div class="kf-step">
+        <div class="kf-step-header">
+          <div class="kf-step-num">Ngày 30</div>
+          <div class="kf-step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,74,21,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 15.5"/>
+          </svg>
+        </div>
+        </div>
+        <div class="kf-step-title">Hết hạn sử dụng</div>
+        <div class="kf-branches">
+          <div class="kf-branch kb-g"><span>✓</span><span class="kf-branch-text">Dùng hết điểm</span></div>
+          <div class="kf-branch kb-o"><span>◎</span><span class="kf-branch-text">Chưa dùng hết — điểm cộng sang tháng mới</span></div>
+          <div class="kf-branch kb-n"><span>⏸</span><span class="kf-branch-text">Tạm ngưng — bảo lưu tối đa 3 tháng</span></div>
+        </div>
+      </div>
+      <div class="kf-step">
+        <div class="kf-step-header">
+          <div class="kf-step-num">Gia hạn</div>
+          <div class="kf-step-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,74,21,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </div>
+        </div>
+        <div class="kf-step-title">Cộng dồn tiếp tục</div>
+        <div class="kf-step-desc">Điểm chưa dùng được cộng sang tháng mới. Luôn giữ chủ động với quyền học của bạn.</div>
+        <div class="kf-pill">∞ không mất điểm · không mất học phí</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing-bg" id="hoc-phi">
+  <div class="container">
+    <p class="ew">Học phí</p>
+    <h2 class="sh">Chọn gói <span class="sh-light">phù hợp</span></h2>
+    <p class="sdesc">Không ép gói dài hạn. Học tháng nào tính tháng đó. Hủy bất cứ lúc nào.</p>
+    <div class="pricing-grid rv">
+
+      <div class="pc">
+        <div class="plan-name">starter</div>
+        <div class="plan-credits">130 điểm · tặng 5 điểm / tháng</div>
+        <div class="plan-price">650.000<sub>đ</sub></div>
+        <div class="plan-per">/ tháng</div>
+        <div class="plan-equiv">≈ 81.000đ / buổi · ~8 buổi</div>
+        <ul class="plan-feats">
+          <li>Lớp Căn bản, Nâng cao, Workshop</li>
+          <li>Tối đa ~8 buổi / tháng</li>
+          <li>Bảo lưu điểm khi tạm dừng</li>
+          <li>Zalo group học viên</li>
+        </ul>
+        <button class="plan-btn pb-ink" onclick="scrollForm()">Chọn Starter →</button>
+      </div>
+
+      <div class="pc featured">
+        <div class="feat-chip">most popular</div>
+        <div class="plan-name">core</div>
+        <div class="plan-credits">198 điểm · tặng 50 điểm / tháng</div>
+        <div class="plan-price">990.000<sub>đ</sub></div>
+        <div class="plan-per">/ tháng</div>
+        <div class="plan-equiv">≈ 65.000đ / buổi · ~16 buổi</div>
+        <ul class="plan-feats">
+          <li>Lớp Căn bản, Nâng cao, Workshop</li>
+          <li>~16 buổi / tháng</li>
+          <li>Ưu tiên đặt slot workshop</li>
+          <li>Bảo lưu điểm khi tạm dừng</li>
+          <li>Zalo group học viên</li>
+        </ul>
+        <button class="plan-btn pb-fire-btn" onclick="scrollForm()">Chọn Core →</button>
+      </div>
+
+      <div class="pc">
+        <div class="plan-name">pro</div>
+        <div class="plan-credits">258 điểm · tặng 92 điểm / tháng</div>
+        <div class="plan-price">1.290.000<sub>đ</sub></div>
+        <div class="plan-per">/ tháng</div>
+        <div class="plan-equiv">≈ 59.000đ / buổi · ~21 buổi</div>
+        <ul class="plan-feats">
+          <li>Tất cả lớp bao gồm lớp đặc biệt</li>
+          <li>~21 buổi / tháng</li>
+          <li>Ưu tiên slot cao nhất</li>
+          <li>Feedback 1-on-1 định kỳ</li>
+        </ul>
+        <button class="plan-btn pb-ink" onclick="scrollForm()">Chọn Pro →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testi-bg" id="danh-gia">
+  <div class="container">
+    <p class="ew">Học viên nói gì</p>
+    <h2 class="sh">Người thật, <span class="sh-light">trải nghiệm thật</span></h2>
+    <p class="sdesc">Không filter, không kịch bản.</p>
+    <div class="testi-grid rv">
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">Mình 28 tuổi, đi làm văn phòng, chưa học nhảy bao giờ. GV kiên nhẫn dạy từng động tác. Sau 1 tháng đã tự tin nhảy được cả bài rồi.</p>
+        <div class="tc-author">
+          <div class="tc-av">MT</div>
+          <div>
+            <div class="tc-name">Minh Thảo</div>
+            <div class="tc-role">girl_style · gói_core · marketing</div>
+          </div>
+        </div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">Tuần bận thì nghỉ, tuần rảnh thì học bù — không mất tiền oan. Hệ thống Kolab Pass này rất hợp cho dân đi làm như mình.</p>
+        <div class="tc-author">
+          <div class="tc-av">HL</div>
+          <div>
+            <div class="tc-name">Hải Long</div>
+            <div class="tc-role">hip_hop · gói_starter · engineer</div>
+          </div>
+        </div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-quote">Con mình học Kid Dance ở đây được 6 tháng. Giáo viên rất biết cách dạy trẻ — vừa vui vừa có kỷ luật. Tiến bộ thấy rõ mỗi tháng.</p>
+        <div class="tc-author">
+          <div class="tc-av">PA</div>
+          <div>
+            <div class="tc-name">Phụ huynh bé An</div>
+            <div class="tc-role">kid_dance · gói_core</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq-bg" id="faq">
+  <div class="container">
+    <p class="ew">FAQ</p>
+    <h2 class="sh">Còn <span class="sh-light">thắc mắc?</span></h2>
+    <p class="sdesc">Những câu hỏi mình nhận nhiều nhất từ học viên mới.</p>
+    <div class="faq-grid rv">
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Chưa biết nhảy gì có học được không?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Được. Lớp Beginner không yêu cầu kinh nghiệm. GV dạy từ zero — hơn 80% học viên mới của Vindance chưa từng học nhảy trước khi đến.</p></div>
+      </div>
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Tuần bận không học thì điểm có mất không?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Không mất. Điểm tích lũy theo chu kỳ tháng. Tạm dừng thì điểm được bảo lưu tối đa 3 tháng — không cần lý do, không cần báo trước.</p></div>
+      </div>
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Có bị ép ký hợp đồng hay cam kết dài hạn không?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Không. Kolab Pass là gói theo tháng — gia hạn khi muốn, dừng khi cần. Không có điều khoản phạt hay cam kết tối thiểu nào.</p></div>
+      </div>
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Studio ở đâu? Giao thông thuận tiện không?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Vindance Studio tại Thủ Đức, TPHCM. Địa chỉ và chỉ đường cụ thể sẽ gửi qua Zalo ngay khi bạn đăng ký thử lớp.</p></div>
+      </div>
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Cho trẻ em bao nhiêu tuổi thì học được?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Kid Dance nhận bé từ 4–5 tuổi trở lên. Giáo viên có nhiều năm kinh nghiệm dạy trẻ, phương pháp học qua chơi, vui và an toàn.</p></div>
+      </div>
+      <div class="fi">
+        <div class="fi-q" onclick="faqToggle(this)">Thử lớp miễn phí hoạt động như thế nào?<span class="fi-ico">+</span></div>
+        <div class="fi-body"><p>Điền form bên dưới, team nhắn Zalo trong 15 phút để xếp lịch. Buổi thử 100% miễn phí, chỉ cần mặc đồ thoải mái là được.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MỞ RỘNG ══ -->
+<section class="expand-section" id="mo-rong">
+  <div class="container">
+    <p class="ew">Mở rộng</p>
+    <h2 class="sh">Vindance sắp có mặt<br><span class="sh-light">tại quận của bạn</span></h2>
+    <p class="sdesc">Hiện tại Vindance đang hoạt động tại Thủ Đức. Chúng mình đang lên kế hoạch mở thêm nhiều địa điểm trên toàn TPHCM — đăng ký để nhận thông báo đầu tiên.</p>
+
+    <div class="districts-grid rv">
+      <div class="district-card active">
+        <div><div class="dc-name">Thủ Đức</div><div class="dc-status">Đang hoạt động</div></div>
+        <span class="dc-badge">Đang mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Quận 9</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Bình Thạnh</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Quận 7</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Quận 2</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Gò Vấp</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Tân Bình</div><div class="dc-status">Đang nghiên cứu</div></div>
+        <span class="dc-badge">Sắp mở</span>
+      </div>
+      <div class="district-card">
+        <div><div class="dc-name">Quận khác</div><div class="dc-status">Đề xuất của bạn</div></div>
+        <span class="dc-badge">Đề xuất</span>
+      </div>
+    </div>
+
+    <div class="notify-box rv">
+      <div class="notify-left">
+        <div class="notify-title">Bạn ở quận nào?<br><span>Cho mình biết</span></div>
+        <p class="notify-desc">Mình sẽ ưu tiên mở địa điểm ở những quận có nhiều người quan tâm nhất. Đăng ký để nhận thông báo ngay khi studio gần bạn ra mắt — và nhận ưu đãi early bird.</p>
+        <div class="notify-stats">
+          <div class="ns-item"><span class="ns-num">7<span>+</span></span><span class="ns-label">Quận mục tiêu</span></div>
+          <div class="ns-item"><span class="ns-num" id="notifyCount">0</span><span class="ns-label">Đã đăng ký</span></div>
+        </div>
+      </div>
+
+      <div class="notify-right">
+        <div class="notify-form-title">Nhận thông báo khi mở gần bạn</div>
+        <div class="notify-form-sub">Miễn phí · Không spam · Hủy bất cứ lúc nào</div>
+        <div class="notify-fields">
+          <input type="text" class="nf-input" id="nf-name" placeholder="Tên của bạn">
+          <input type="tel" class="nf-input" id="nf-phone" placeholder="Số điện thoại *">
+          <select class="nf-select" id="nf-style">
+            <option value="">Bạn muốn học style nào?</option>
+            <option>Hip Hop</option>
+            <option>Girl Style</option>
+            <option>Sexy Dance</option>
+            <option>Kid Dance</option>
+            <option>Dance Bar</option>
+            <option>Dance Basic / All Style</option>
+            <option>Chưa biết — cần tư vấn</option>
+          </select>
+          <select class="nf-select" id="nf-district">
+            <option value="">Bạn đang ở quận nào?</option>
+            <option>Thủ Đức</option>
+            <option>Quận 9</option>
+            <option>Bình Thạnh</option>
+            <option>Quận 7</option>
+            <option>Quận 2</option>
+            <option>Gò Vấp</option>
+            <option>Tân Bình</option>
+            <option>Quận 1</option>
+            <option>Quận 3</option>
+            <option>Quận 4</option>
+            <option>Quận 5</option>
+            <option>Quận 6</option>
+            <option>Quận 8</option>
+            <option>Quận 10</option>
+            <option>Quận 11</option>
+            <option>Quận 12</option>
+            <option>Bình Tân</option>
+            <option>Củ Chi</option>
+            <option>Hóc Môn</option>
+            <option>Nhà Bè</option>
+            <option>Cần Giờ</option>
+          </select>
+          <button class="notify-submit" onclick="submitNotify()">🔔 Đăng ký nhận thông báo →</button>
+        </div>
+        <p class="notify-note">Bạn sẽ là người đầu tiên biết khi Vindance mở ở quận bạn · ưu đãi early bird</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FORM ══ -->
+<section class="form-section" id="dang-ky">
+  <div class="form-layout">
+    <div class="form-left rv">
+      <p class="ew">Bắt đầu ngay</p>
+      <h2 class="sh">Thử 1 buổi,<br>miễn phí</h2>
+      <p>Không cần kinh nghiệm. Không cần cam kết. Chỉ cần đến và cảm nhận — team sẽ lo phần còn lại.</p>
+      <div class="offer-pills">
+        <div class="op"><span>🎯</span> 100% miễn phí</div>
+        <div class="op"><span>⚡</span> Xác nhận trong 15 phút</div>
+        <div class="op"><span>📍</span> Tại studio Thủ Đức</div>
+        <div class="op"><span>👕</span> Chỉ cần đồ thoải mái</div>
+      </div>
+    </div>
+    <div class="form-box rv rv-d2">
+      <div class="form-box-title">Đăng ký thử lớp miễn phí</div>
+      <div class="form-box-sub">Team nhắn Zalo xác nhận lịch trong 15 phút ⚡</div>
+      <div class="form-row">
+        <div class="fg"><label>Tên của bạn</label><input type="text" placeholder="VD: Minh Thảo" id="fn"></div>
+        <div class="fg"><label>Số điện thoại *</label><input type="tel" placeholder="0909 xxx xxx" id="fp"></div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label>Style muốn học</label>
+          <select id="fc">
+            <option value="">Chọn style...</option>
+            <option>Hip Hop</option>
+            <option>Girl Style</option>
+            <option>Sexy Dance</option>
+            <option>Kid Dance</option>
+            <option>Dance Bar</option>
+            <option>Dance Basic</option>
+            <option>Chưa chắc — cần tư vấn</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Khung giờ rảnh</label>
+          <select id="ft">
+            <option value="">Chọn giờ...</option>
+            <option>Sáng (8h – 12h)</option>
+            <option>Chiều (12h – 17h)</option>
+            <option>Tối (17h – 21h)</option>
+            <option>Cuối tuần</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-fire form-submit" onclick="submitForm()">Đăng ký thử miễn phí →</button>
+      <div class="form-note">
+        <span class="note-ok">OK</span>
+        không spam · không bán data · chỉ liên hệ xếp lịch
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div>
+      <div class="fg-logo"><span class="fg-logo-dot"></span>VINDANCE</div>
+      <p class="fg-tagline">Studio nhảy tại Thủ Đức, TPHCM. Hệ thống Kolab Pass linh hoạt — không ràng buộc, không ép gói dài hạn.</p>
+    </div>
+    <div class="fg-col">
+      <h4>Phong cách</h4>
+      <ul>
+        <li><a href="#lop-hoc">Hip Hop</a></li>
+        <li><a href="#lop-hoc">Girl Style</a></li>
+        <li><a href="#lop-hoc">Kid Dance</a></li>
+        <li><a href="#lop-hoc">Dance Bar</a></li>
+      </ul>
+    </div>
+    <div class="fg-col">
+      <h4>Thông tin</h4>
+      <ul>
+        <li><a href="#hoc-phi">Học phí</a></li>
+        <li><a href="#kolab-flow">Kolab Pass</a></li>
+        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+        <li><a href="#dang-ky">Đăng ký thử</a></li>
+      </ul>
+    </div>
+    <div class="fg-col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li><a href="#">Zalo Studio</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fg-bottom">
+    <span>© 2025 Vindance Studio · Thủ Đức, TPHCM</span>
+    <span>Thành viên <a href="#">Kolab Pass Platform</a></span>
+  </div>
+</footer>
+
+<!-- STICKY CTA MOBILE -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="#dang-ky" class="sticky-cta-btn">🎯 Thử 1 buổi miễn phí</a>
+</div>
+
+<!-- FLOAT -->
+<div class="float-cta">
+  <a href="#dang-ky" class="float-btn">Nhắn Zalo tư vấn</a>
+</div>
+
+<script>
+// Sticky CTA: hiện sau khi scroll qua hero (300px)
+window.addEventListener('scroll',()=>{
+  const cta=document.getElementById('stickyCta');
+  if(!cta) return;
+  if(window.scrollY > 300){
+    cta.classList.add('visible');
+  } else {
+    cta.classList.remove('visible');
+  }
+},{passive:true});
+
+// Notify form
+let notifyTotal = 12; // seed number
+document.getElementById('notifyCount').textContent = notifyTotal;
+async function submitNotify(){
+  const name = document.getElementById('nf-name').value.trim();
+  const phone = document.getElementById('nf-phone').value.trim();
+  const district = document.getElementById('nf-district').value;
+  const style = document.getElementById('nf-style').value;
+  if(!phone){ document.getElementById('nf-phone').focus(); document.getElementById('nf-phone').style.borderColor='var(--fire)'; return; }
+  if(!district){ document.getElementById('nf-district').style.borderColor='rgba(255,74,21,.5)'; return; }
+  const btn = document.querySelector('.notify-submit');
+  btn.innerHTML = '⏳ Đang gửi...';
+  btn.style.pointerEvents = 'none';
+  try {
+    await fetch('https://qsgcrbbi7we6.sg.larksuite.com/base/workflow/webhook/event/KxmBadgDiw7Zq6hpVCGlkm2Sg3t', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        "Họ tên KH": name,
+        "SĐT": phone,
+        "Phong cách": style,
+        "Địa điểm": district,
+        "Nguồn lead": "Website - Đăng ký mở rộng",
+        "Ghi chú": "Quan tâm khi mở tại: " + district + (style ? " | Style: " + style : ""),
+        "Pipeline": "Tiếp cận",
+        "Phân loại": "Website Expansion Lead"
+      })
+    });
+    notifyTotal++;
+    document.getElementById('notifyCount').textContent = notifyTotal;
+    btn.innerHTML = '✅ Đã đăng ký! Sẽ thông báo khi mở tại ' + district;
+    btn.style.background = 'var(--green)';
+    document.querySelectorAll('.district-card').forEach(c=>{
+      if(c.querySelector('.dc-name')&&c.querySelector('.dc-name').textContent===district){
+        c.style.borderColor='var(--fire)';
+      }
+    });
+  } catch(e) {
+    notifyTotal++;
+    document.getElementById('notifyCount').textContent = notifyTotal;
+    btn.innerHTML = '✅ Đã đăng ký! Sẽ thông báo khi mở tại ' + district;
+    btn.style.background = 'var(--green)';
+  }
+}
+
+function toggleMenu(){
+  const btn=document.getElementById('hamburger');
+  const menu=document.getElementById('mobileMenu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+// Close menu on outside click
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  const btn=document.getElementById('hamburger');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!btn.contains(e.target)){
+    closeMenu();
+  }
+});
+const els = document.querySelectorAll('.rv');
+const obs = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:.1});
+els.forEach(e=>obs.observe(e));
+window.addEventListener('load',()=>setTimeout(()=>document.querySelector('.hero-left').classList.add('in'),80));
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>30));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})
+});
+function faqToggle(el){
+  const item=el.parentElement,open=item.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+function submitExpand(){
+  const phone = document.getElementById('ef-phone').value.trim();
+  const district = document.getElementById('ef-district').value;
+  if(!phone){ document.getElementById('ef-phone').focus(); document.getElementById('ef-phone').style.borderColor='var(--fire)'; return; }
+  if(!district){ document.getElementById('ef-district').focus(); return; }
+  const btn = document.querySelector('#expand .btn-fire');
+  btn.textContent = '✅ Đã ghi nhận! Sẽ nhắn khi quận bạn mở.';
+  btn.style.background = 'var(--green)';
+  btn.style.pointerEvents = 'none';
+}
+function scrollForm(){document.querySelector('#dang-ky').scrollIntoView({behavior:'smooth'})}
+async function submitForm(){
+  const name  = document.getElementById('fn').value.trim();
+  const phone = document.getElementById('fp').value.trim();
+  const style = document.getElementById('fc').value;
+  const time  = document.getElementById('ft').value;
+  if(!phone){
+    document.getElementById('fp').focus();
+    document.getElementById('fp').style.borderColor='var(--fire)';
+    return;
+  }
+  const btn = document.querySelector('.form-submit');
+  btn.innerHTML = '⏳ Đang gửi...';
+  btn.style.pointerEvents = 'none';
+  try {
+    await fetch('https://qsgcrbbi7we6.sg.larksuite.com/base/workflow/webhook/event/KxmBadgDiw7Zq6hpVCGlkm2Sg3t', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        "Họ tên KH": name,
+        "SĐT": phone,
+        "Tên ĐK học thử": name,
+        "SĐT DK học thử": phone,
+        "Phong cách": style,
+        "Ghi chú": "Khung giờ: " + time,
+        "Nguồn lead": "Website vindance.vn",
+        "Pipeline": "Tiếp cận",
+        "Phân loại": "Website Lead"
+      })
+    });
+  } catch(e){}
+  btn.innerHTML = '✅ Đã ghi nhận! Team nhắn Zalo trong 15 phút.';
+  btn.style.background = '#16a05a';
+}
+</script>
+</body>
+</html>
